@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Body
 from sqlalchemy.orm import Session
 
 from ...core.database import get_db
@@ -75,3 +75,34 @@ def get_clips(
         )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+
+@router.patch("/{clip_id}/approval")
+def update_clip_approval(
+    clip_id: str,
+    approval_status: str = Body(..., embed=True, description="pending, approved, or rejected"),
+    db: Session = Depends(get_db),
+):
+    """Persist a user's review decision for an individual generated clip."""
+    allowed = {"pending", "approved", "rejected"}
+    if approval_status not in allowed:
+        raise HTTPException(status_code=422, detail="approval_status must be pending, approved, or rejected")
+
+    clip = db.query(Clip).filter(Clip.id == clip_id).first()
+    if clip is None:
+        raise HTTPException(status_code=404, detail="Clip not found")
+
+    metadata = dict(clip.clip_metadata or {})
+    metadata["approval_status"] = approval_status
+    metadata["approval_updated_at"] = datetime.utcnow().isoformat()
+    clip.clip_metadata = metadata
+    db.add(clip)
+    db.commit()
+    db.refresh(clip)
+    return {
+        "clip_id": str(clip.id),
+        "project_id": str(clip.project_id),
+        "approval_status": approval_status,
+        "updated_at": metadata["approval_updated_at"],
+    }
