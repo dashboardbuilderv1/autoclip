@@ -5,6 +5,7 @@ export interface Clip {
   title?: string
   start_time: string
   end_time: string
+  duration?: number
   final_score: number
   recommend_reason: string
   generated_title?: string
