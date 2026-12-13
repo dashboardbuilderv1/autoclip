@@ -61,7 +61,7 @@ export default function ReviewQueuePage() {
         <div className="poeky-review-stats">
           <div><strong>{readyProjects.length}</strong><span>Afgeronde projecten</span></div>
           <div><strong>{totalClips}</strong><span>Clips beschikbaar</span></div>
-          <div><strong>100%</strong><span>Jij houdt de controle</span></div>
+          <div><strong>0</strong><span>Automatische publicaties vanuit review</span></div>
         </div>
       </section>
 
