@@ -49,15 +49,9 @@ const Header: React.FC = () => {
           style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}
           onClick={() => navigate('/')}
         >
-          <span
-            style={{
-              fontFamily: 'var(--ac-font-serif)',
-              fontSize: '26px',
-              color: 'var(--ac-ink)',
-              letterSpacing: '0.3px',
-            }}
-          >
-            Auto<em style={{ fontStyle: 'italic' }}>Clip</em>
+          <span className="poeky-wordmark" aria-label="Poeky Clips">
+            <span className="poeky-brand-mark" aria-hidden="true">P</span>
+            <span>poeky<span className="poeky-wordmark-light"> clips</span></span>
           </span>
         </div>
         <nav
