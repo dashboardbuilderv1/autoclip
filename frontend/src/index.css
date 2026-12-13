@@ -570,3 +570,33 @@ body { font-family: var(--ac-font-sans) !important; }
 .poeky-empty-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(118,87,246,.12);color:var(--ac-accent)}
 .poeky-review-footnote{margin:22px 0 0;color:var(--ac-muted);font-size:11px;line-height:1.6;text-align:center}
 @media(max-width:720px){.poeky-review-page{padding:24px 16px 48px}.poeky-review-hero{padding:23px 20px}.poeky-review-heading{align-items:flex-start;flex-direction:column}.poeky-review-stats{margin-top:25px;gap:0}.poeky-review-stats>div{padding:0 13px}.poeky-review-stats strong{font-size:21px}.poeky-review-stats span{font-size:10px}.poeky-review-list-head{align-items:flex-start;flex-direction:column}.poeky-review-grid{grid-template-columns:1fr}.poeky-review-card-art{height:125px}}
+
+
+.poeky-review-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.poeky-review-clip-group{min-width:0}
+.poeky-review-project-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px 9px}
+.poeky-review-project-label>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.poeky-review-project-label strong{font-size:12px;color:var(--ac-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poeky-review-project-label span{font-size:10px;color:var(--ac-muted)}
+.poeky-review-project-label button,.poeky-reset-approval{border:0;background:transparent;color:var(--ac-accent);font:inherit;font-size:11px;cursor:pointer}
+.poeky-clip-card{overflow:hidden;border:1px solid var(--ac-line);border-radius:16px;background:var(--ac-card);box-shadow:var(--ac-shadow)}
+.poeky-clip-preview{height:210px;background:linear-gradient(140deg,#211e2d,#392a60);display:grid;place-items:center;overflow:hidden}
+.poeky-clip-preview video{display:block;width:100%;height:100%;object-fit:contain;background:#0d0b12}
+.poeky-preview-load{width:100%;height:100%;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:12px}
+.poeky-preview-load:disabled{opacity:.6;cursor:wait}
+.poeky-clip-body{padding:14px}
+.poeky-clip-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ac-muted);font-size:10px}
+.poeky-approval-pill{display:inline-flex;align-items:center;gap:7px;color:var(--ac-sub)}
+.poeky-approval-pill i{width:6px;height:6px;border-radius:50%;background:#d7aa55}
+.poeky-approval-pill.is-approved i{background:#63c78b}
+.poeky-approval-pill.is-rejected i{background:#e17b83}
+.poeky-clip-body h3{margin:11px 0 5px;color:var(--ac-ink);font-size:15px;line-height:1.35}
+.poeky-clip-body>p{margin:0;color:var(--ac-sub);font-size:11px}
+.poeky-clip-body .poeky-clip-reason{margin-top:8px;line-height:1.5;color:var(--ac-muted)}
+.poeky-clip-error{margin-top:8px!important;color:#e17b83!important}
+.poeky-clip-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.poeky-reset-approval{display:block;margin:10px 0 0 auto}
+.poeky-home-intro{max-width:1200px;margin:0 auto 20px}
+.poeky-home-intro h1{margin:0;color:var(--ac-ink);font-size:clamp(25px,3vw,34px);letter-spacing:-1px}
+.poeky-home-intro p{margin:7px 0 0;color:var(--ac-sub);font-size:13px}
+@media(max-width:720px){.poeky-review-clips{grid-template-columns:1fr}.poeky-clip-preview{height:230px}.poeky-review-project-label{align-items:flex-start}}
