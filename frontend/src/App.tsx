@@ -25,6 +25,7 @@ const PublishWeekPage = lazy(() => import('./pages/PublishWeekPage'))
 const ImportReview = lazy(() => import('./features/studio/ImportReview'))
 const StudioEditor = lazy(() => import('./features/studio/StudioEditor'))
 const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const ReviewQueuePage = lazy(() => import('./pages/ReviewQueuePage'))
 
 const { Content } = Layout
 
@@ -77,6 +78,7 @@ function App() {
             <div key={location.pathname} className="ac-route-stage">
               <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/review" element={<ReviewQueuePage />} />
                 <Route path="/import/:id" element={<ImportReview />} />
                 <Route path="/project/:id/studio" element={<StudioEditor />} />
                 <Route path="/project/:id/studio/:draftId" element={<StudioEditor />} />
