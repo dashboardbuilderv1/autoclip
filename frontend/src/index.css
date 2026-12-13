@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap');
 
-/* ===== AutoClip · Calm Premium design tokens (see DESIGN.md) ===== */
+/* ===== Poeky Clips · Creator Studio design tokens ===== */
 :root{
   --ac-bg:#F6F5F3; --ac-card:#FFFFFF; --ac-ink:#1A1A19; --ac-sub:#6E6B66; --ac-muted:#A8A59F;
-  --ac-line:#EBE9E4; --ac-line-2:#F0EEEA; --ac-accent:#2D6BFF; --ac-thumb:#EEECE8; --ac-sel:#EFEDE9;
+  --ac-line:#EBE9E4; --ac-line-2:#F0EEEA; --ac-accent:#7657F6; --ac-thumb:#EEECE8; --ac-sel:#EFEDE9;
   --ac-cta-bg:#1A1A19; --ac-cta-fg:#FFFFFF; --ac-ok:#5BB36A; --ac-error:#E66A5C; --ac-warn:#E6B23C;
   --ac-font-sans:"Geist","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;
   --ac-font-serif:"Instrument Serif",Georgia,serif;
@@ -24,8 +24,8 @@
   --ac-radius:16px; --ac-radius-sm:10px; --ac-radius-pill:999px;
 }
 [data-theme="dark"]{
-  --ac-bg:#19181A; --ac-card:#211F22; --ac-ink:#ECEAE6; --ac-sub:#A6A29B; --ac-muted:#76726C;
-  --ac-line:#2C2A2D; --ac-line-2:#232124; --ac-accent:#5A8BFF; --ac-thumb:#262428; --ac-sel:#2A282B;
+  --ac-bg:#17151F; --ac-card:#211E2B; --ac-ink:#F4F1FA; --ac-sub:#B2ACBF; --ac-muted:#827B91;
+  --ac-line:#373143; --ac-line-2:#2B2637; --ac-accent:#9A83FF; --ac-thumb:#262428; --ac-sel:#2A282B;
   --ac-cta-bg:#ECEAE6; --ac-cta-fg:#19181A;
   --ac-shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
 }
@@ -519,3 +519,9 @@ body { font-family: var(--ac-font-sans) !important; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Poeky Clips brand */
+.poeky-wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--ac-ink);font-family:var(--ac-font-sans);font-size:21px;font-weight:700;letter-spacing:-.7px;white-space:nowrap}
+.poeky-wordmark-light{color:var(--ac-sub);font-weight:500}
+.poeky-brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#9A83FF 0%,#6746E8 100%);color:#fff;font-size:18px;font-weight:800;box-shadow:0 4px 14px rgba(118,87,246,.28)}
