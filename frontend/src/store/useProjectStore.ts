@@ -11,6 +11,7 @@ export interface Clip {
   outline: string
   content: string[]
   chunk_index?: number
+  approval_status?: 'pending' | 'approved' | 'rejected'
 }
 
 export interface Collection {
