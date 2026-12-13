@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { projectApi } from '../services/api'
-import type { Project } from '../store/useProjectStore'
+import type { Clip, Project } from '../store/useProjectStore'
 import { Btn, Icon } from '../ui'
+
+type Approval = 'pending' | 'approved' | 'rejected'
 
 function formatDate(value?: string) {
   if (!value) return 'Datum onbekend'
@@ -11,23 +13,105 @@ function formatDate(value?: string) {
   return new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }).format(date)
 }
 
-function clipCount(project: Project) {
-  return project.total_clips ?? project.clips?.length ?? 0
+function approvalLabel(status?: Approval) {
+  if (status === 'approved') return 'Goedgekeurd'
+  if (status === 'rejected') return 'Afgekeurd'
+  return 'Nog te beoordelen'
+}
+
+function ClipReviewCard({ project, clip, onApproval }: {
+  project: Project
+  clip: Clip
+  onApproval: (projectId: string, clipId: string, status: Approval) => Promise<void>
+}) {
+  const [previewUrl, setPreviewUrl] = useState('')
+  const [previewLoading, setPreviewLoading] = useState(false)
+  const [saving, setSaving] = useState<Approval | null>(null)
+  const [error, setError] = useState('')
+  const status = clip.approval_status || 'pending'
+
+  useEffect(() => () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl)
+  }, [previewUrl])
+
+  const loadPreview = async () => {
+    if (previewUrl || previewLoading) return
+    setPreviewLoading(true)
+    setError('')
+    try {
+      const blob = await projectApi.downloadClip(project.id, clip.id)
+      setPreviewUrl(URL.createObjectURL(blob))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'De preview kon niet worden geladen.')
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
+
+  const choose = async (next: Approval) => {
+    setSaving(next)
+    setError('')
+    try {
+      await onApproval(project.id, clip.id, next)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Je keuze kon niet worden opgeslagen.')
+    } finally {
+      setSaving(null)
+    }
+  }
+
+  return (
+    <article className="poeky-clip-card">
+      <div className="poeky-clip-preview">
+        {previewUrl
+          ? <video src={previewUrl} controls playsInline preload="metadata" />
+          : <button type="button" className="poeky-preview-load" onClick={() => void loadPreview()} disabled={previewLoading}>
+              <span className="poeky-card-play"><Icon.Play size={20} /></span>
+              <span>{previewLoading ? 'Preview laden…' : 'Bekijk clip'}</span>
+            </button>}
+      </div>
+      <div className="poeky-clip-body">
+        <div className="poeky-clip-meta">
+          <span className={`poeky-approval-pill is-${status}`}><i />{approvalLabel(status)}</span>
+          <span>{clip.duration ? `${Math.round(clip.duration)} sec` : ''}</span>
+        </div>
+        <h3 title={clip.generated_title || clip.title}>{clip.generated_title || clip.title || 'Naamloze clip'}</h3>
+        <p>{clip.start_time} – {clip.end_time}{clip.final_score ? ` · Score ${clip.final_score.toFixed(1)}` : ''}</p>
+        {clip.recommend_reason && <p className="poeky-clip-reason">{clip.recommend_reason}</p>}
+        {error && <p className="poeky-clip-error" role="alert">{error}</p>}
+        <div className="poeky-clip-actions">
+          <Btn size="sm" disabled={!!saving || status === 'rejected'} onClick={() => void choose('rejected')}>{saving === 'rejected' ? 'Opslaan…' : 'Afkeuren'}</Btn>
+          <Btn size="sm" variant="cta" disabled={!!saving || status === 'approved'} onClick={() => void choose('approved')}>{saving === 'approved' ? 'Opslaan…' : 'Goedkeuren'}</Btn>
+        </div>
+        {(status !== 'pending') && <button type="button" className="poeky-reset-approval" disabled={!!saving} onClick={() => void choose('pending')}>Terugzetten naar review</button>}
+      </div>
+    </article>
+  )
 }
 
 export default function ReviewQueuePage() {
   const navigate = useNavigate()
   const [projects, setProjects] = useState<Project[]>([])
+  const [clipsByProject, setClipsByProject] = useState<Record<string, Clip[]>>({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [filter, setFilter] = useState<'all' | 'with-clips'>('all')
+  const [filter, setFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all')
 
   const load = useCallback(async () => {
     setLoading(true)
     setError('')
     try {
       const result = await projectApi.getProjects()
-      setProjects(Array.isArray(result) ? result : [])
+      const completed = (Array.isArray(result) ? result : []).filter(project => project.status === 'completed')
+      setProjects(completed)
+      const entries = await Promise.all(completed.map(async project => {
+        try {
+          return [project.id, await projectApi.getClips(project.id)] as const
+        } catch {
+          return [project.id, [] as Clip[]] as const
+        }
+      }))
+      setClipsByProject(Object.fromEntries(entries))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'De projecten konden niet worden geladen.')
     } finally {
@@ -37,15 +121,25 @@ export default function ReviewQueuePage() {
 
   useEffect(() => { void load() }, [load])
 
-  const readyProjects = useMemo(() => projects
-    .filter(project => project.status === 'completed')
-    .sort((a, b) => new Date(b.completed_at || b.updated_at || b.created_at).getTime() - new Date(a.completed_at || a.updated_at || a.created_at).getTime()), [projects])
+  const allClips = useMemo(() => projects.flatMap(project =>
+    (clipsByProject[project.id] || []).map(clip => ({ project, clip: { ...clip, approval_status: clip.approval_status || 'pending' as Approval } })),
+  ), [projects, clipsByProject])
 
-  const visibleProjects = filter === 'with-clips'
-    ? readyProjects.filter(project => clipCount(project) > 0)
-    : readyProjects
+  const visibleClips = filter === 'all'
+    ? allClips
+    : allClips.filter(item => (item.clip.approval_status || 'pending') === filter)
 
-  const totalClips = readyProjects.reduce((sum, project) => sum + clipCount(project), 0)
+  const pendingCount = allClips.filter(item => !item.clip.approval_status || item.clip.approval_status === 'pending').length
+  const approvedCount = allClips.filter(item => item.clip.approval_status === 'approved').length
+  const rejectedCount = allClips.filter(item => item.clip.approval_status === 'rejected').length
+
+  const updateApproval = async (projectId: string, clipId: string, status: Approval) => {
+    await projectApi.setClipApproval(clipId, status)
+    setClipsByProject(current => ({
+      ...current,
+      [projectId]: (current[projectId] || []).map(clip => clip.id === clipId ? { ...clip, approval_status: status } : clip),
+    }))
+  }
 
   return (
     <main className="ac-page poeky-review-page">
@@ -54,73 +148,66 @@ export default function ReviewQueuePage() {
         <div className="poeky-review-heading">
           <div>
             <h1>Review je clips</h1>
-            <p>Je video’s zijn klaar. Bekijk de resultaten en bepaal zelf wat de volgende stap is.</p>
+            <p>Bekijk elke gegenereerde clip. Keur alleen de fragmenten goed die jij wilt bewaren.</p>
           </div>
           <Btn variant="cta" onClick={() => navigate('/')}>＋ Nieuwe video toevoegen</Btn>
         </div>
         <div className="poeky-review-stats">
-          <div><strong>{readyProjects.length}</strong><span>Afgeronde projecten</span></div>
-          <div><strong>{totalClips}</strong><span>Clips beschikbaar</span></div>
-          <div><strong>0</strong><span>Automatische publicaties vanuit review</span></div>
+          <div><strong>{allClips.length}</strong><span>Clips gevonden</span></div>
+          <div><strong>{pendingCount}</strong><span>Wachten op review</span></div>
+          <div><strong>{approvedCount}</strong><span>Goedgekeurd</span></div>
+          <div><strong>{rejectedCount}</strong><span>Afgekeurd</span></div>
         </div>
       </section>
 
       <section className="poeky-review-list">
         <div className="poeky-review-list-head">
           <div>
-            <h2>Beschikbaar voor review</h2>
-            <p>Open een project om de gegenereerde fragmenten te bekijken, aan te passen en te exporteren.</p>
+            <h2>Jouw clips</h2>
+            <p>Laad een preview, bekijk het fragment en sla je beslissing op.</p>
           </div>
-          <div className="poeky-review-filters" role="group" aria-label="Projectfilter">
-            <button type="button" className={filter === 'all' ? 'is-active' : ''} onClick={() => setFilter('all')}>Alle projecten</button>
-            <button type="button" className={filter === 'with-clips' ? 'is-active' : ''} onClick={() => setFilter('with-clips')}>Met clips</button>
+          <div className="poeky-review-filters" role="group" aria-label="Clipstatus filter">
+            {(['all', 'pending', 'approved', 'rejected'] as const).map(value => (
+              <button type="button" key={value} className={filter === value ? 'is-active' : ''} onClick={() => setFilter(value)}>
+                {value === 'all' ? 'Alle clips' : value === 'pending' ? 'Te beoordelen' : value === 'approved' ? 'Goedgekeurd' : 'Afgekeurd'}
+              </button>
+            ))}
             <button type="button" className="poeky-refresh" onClick={() => void load()} disabled={loading} aria-label="Vernieuwen" title="Vernieuwen"><Icon.Refresh size={15} /></button>
           </div>
         </div>
 
-        {loading && <div className="poeky-review-state" role="status">Je projecten worden opgehaald…</div>}
+        {loading && <div className="poeky-review-state" role="status">Je clips worden opgehaald…</div>}
         {!loading && error && (
           <div className="poeky-review-state poeky-review-error" role="alert">
             <strong>Ophalen is niet gelukt</strong><span>{error}</span><Btn size="sm" onClick={() => void load()}>Opnieuw proberen</Btn>
           </div>
         )}
-        {!loading && !error && visibleProjects.length === 0 && (
+        {!loading && !error && allClips.length === 0 && (
           <div className="poeky-review-empty">
             <div className="poeky-empty-icon"><Icon.Play size={22} /></div>
-            <h3>{readyProjects.length ? 'Geen projecten met clips gevonden' : 'Je eerste clips verschijnen hier'}</h3>
-            <p>{readyProjects.length ? 'Kies ‘Alle projecten’ of maak eerst nieuwe clips.' : 'Voeg een video toe. Zodra Poeky Clips klaar is met genereren, kun je de resultaten hier terugvinden.'}</p>
-            <Btn variant="cta" onClick={() => navigate('/')}>Video toevoegen</Btn>
+            <h3>Je eerste clips verschijnen hier</h3>
+            <p>Voeg een YouTube-link of videobestand toe. Zodra de verwerking klaar is, kun je de losse clips hier bekijken en beoordelen.</p>
+            <Btn variant="cta" onClick={() => navigate('/')}>YouTube-link toevoegen</Btn>
           </div>
         )}
-        {!loading && !error && visibleProjects.length > 0 && (
-          <div className="poeky-review-grid">
-            {visibleProjects.map(project => {
-              const count = clipCount(project)
-              const source = project.source_url || ''
-              let host = ''
-              try { host = source ? new URL(source).hostname.replace(/^www\./, '') : '' } catch { host = '' }
-              return (
-                <article className="poeky-review-card" key={project.id}>
-                  <div className="poeky-review-card-art">
-                    <div className="poeky-card-play"><Icon.Play size={20} /></div>
-                    <span className="poeky-card-format">AI CLIPS</span>
-                    <span className="poeky-card-count">{count} {count === 1 ? 'clip' : 'clips'}</span>
-                  </div>
-                  <div className="poeky-review-card-body">
-                    <div className="poeky-card-meta"><span className="poeky-ready-pill"><i /> Klaar om te bekijken</span><span>{formatDate(project.completed_at || project.updated_at || project.created_at)}</span></div>
-                    <h3 title={project.name}>{project.name || 'Naamloos project'}</h3>
-                    <p>{host ? `Bron: ${host}` : project.source_file ? 'Bron: geüpload videobestand' : 'Videoproject'} · {count} {count === 1 ? 'resultaat' : 'resultaten'}</p>
-                    <div className="poeky-card-actions">
-                      <Btn variant="cta" onClick={() => navigate(`/project/${project.id}`)}>Clips bekijken <span aria-hidden="true">→</span></Btn>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
+        {!loading && !error && allClips.length > 0 && visibleClips.length === 0 && (
+          <div className="poeky-review-state">Geen clips met deze status.</div>
+        )}
+        {!loading && !error && visibleClips.length > 0 && (
+          <div className="poeky-review-clips">
+            {visibleClips.map(({ project, clip }) => (
+              <div key={clip.id} className="poeky-review-clip-group">
+                <div className="poeky-review-project-label">
+                  <div><strong>{project.name}</strong><span>{formatDate(project.completed_at || project.updated_at || project.created_at)}</span></div>
+                  <button type="button" onClick={() => navigate(`/project/${project.id}`)}>Project openen →</button>
+                </div>
+                <ClipReviewCard project={project} clip={clip} onApproval={updateApproval} />
+              </div>
+            ))}
           </div>
         )}
       </section>
-      <p className="poeky-review-footnote">Poeky Clips publiceert niets automatisch vanuit deze inbox. Je kunt je resultaten eerst bekijken en zelf bepalen wat je ermee doet.</p>
+      <p className="poeky-review-footnote">Je reviewkeuzes worden opgeslagen. Publiceren blijft een aparte stap; deze goedkeuring is op dit moment nog geen publicatiebeveiliging.</p>
     </main>
   )
 }
