@@ -19,7 +19,8 @@ const Header: React.FC = () => {
   const location = useLocation()
   const isSettings = location.pathname === '/settings'
   const isCalendar = location.pathname === '/calendar'
-  const isProjects = !isSettings && !isCalendar
+  const isReview = location.pathname === '/review'
+  const isProjects = !isSettings && !isCalendar && !isReview
   const { theme, toggleTheme } = useTheme()
   const appUpdate = useAppUpdate()
   const updatePending = appUpdate.phase === 'downloading' || appUpdate.phase === 'ready' || appUpdate.phase === 'failed' || appUpdate.phase === 'restarting'
@@ -86,7 +87,26 @@ const Header: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/calendar')}
+            onClick={() => navigate('/review')}
+            aria-current={isReview ? 'page' : undefined}
+            style={{
+              border: 0,
+              background: isReview ? 'var(--ac-card)' : 'transparent',
+              color: isReview ? 'var(--ac-ink)' : 'var(--ac-sub)',
+              boxShadow: isReview ? '0 1px 2px rgba(0, 0, 0, 0.06)' : 'none',
+              fontSize: '13px',
+              fontWeight: 500,
+              padding: '6px 14px',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              transition: 'all 140ms ease',
+            }}
+          >
+            Review
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/calendar')
             aria-current={isCalendar ? 'page' : undefined}
             style={{
               border: 0,
