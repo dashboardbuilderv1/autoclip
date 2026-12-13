@@ -106,7 +106,7 @@ const Header: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/calendar')
+            onClick={() => navigate('/calendar')}
             aria-current={isCalendar ? 'page' : undefined}
             style={{
               border: 0,
