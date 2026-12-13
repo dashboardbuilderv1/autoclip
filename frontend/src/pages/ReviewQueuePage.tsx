@@ -111,7 +111,7 @@ export default function ReviewQueuePage() {
                     <h3 title={project.name}>{project.name || 'Naamloos project'}</h3>
                     <p>{host ? `Bron: ${host}` : project.source_file ? 'Bron: geüpload videobestand' : 'Videoproject'} · {count} {count === 1 ? 'resultaat' : 'resultaten'}</p>
                     <div className="poeky-card-actions">
-                      <Btn variant="cta" onClick={() => navigate(`/project/${project.id}`)}>Clips bekijken <Icon.ArrowRight size={15} /></Btn>
+                      <Btn variant="cta" onClick={() => navigate(`/project/${project.id}`)}>Clips bekijken <span aria-hidden="true">→</span></Btn>
                     </div>
                   </div>
                 </article>
