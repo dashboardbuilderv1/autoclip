@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500&display=swap');
 
-/* ===== AutoClip · Calm Premium design tokens (see DESIGN.md) ===== */
+/* ===== Poeky Clips · Creator Studio design tokens ===== */
 :root{
   --ac-bg:#F6F5F3; --ac-card:#FFFFFF; --ac-ink:#1A1A19; --ac-sub:#6E6B66; --ac-muted:#A8A59F;
-  --ac-line:#EBE9E4; --ac-line-2:#F0EEEA; --ac-accent:#2D6BFF; --ac-thumb:#EEECE8; --ac-sel:#EFEDE9;
+  --ac-line:#EBE9E4; --ac-line-2:#F0EEEA; --ac-accent:#7657F6; --ac-thumb:#EEECE8; --ac-sel:#EFEDE9;
   --ac-cta-bg:#1A1A19; --ac-cta-fg:#FFFFFF; --ac-ok:#5BB36A; --ac-error:#E66A5C; --ac-warn:#E6B23C;
   --ac-font-sans:"Geist","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;
   --ac-font-serif:"Instrument Serif",Georgia,serif;
@@ -24,8 +24,8 @@
   --ac-radius:16px; --ac-radius-sm:10px; --ac-radius-pill:999px;
 }
 [data-theme="dark"]{
-  --ac-bg:#19181A; --ac-card:#211F22; --ac-ink:#ECEAE6; --ac-sub:#A6A29B; --ac-muted:#76726C;
-  --ac-line:#2C2A2D; --ac-line-2:#232124; --ac-accent:#5A8BFF; --ac-thumb:#262428; --ac-sel:#2A282B;
+  --ac-bg:#17151F; --ac-card:#211E2B; --ac-ink:#F4F1FA; --ac-sub:#B2ACBF; --ac-muted:#827B91;
+  --ac-line:#373143; --ac-line-2:#2B2637; --ac-accent:#9A83FF; --ac-thumb:#262428; --ac-sel:#2A282B;
   --ac-cta-bg:#ECEAE6; --ac-cta-fg:#19181A;
   --ac-shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.28);
 }
@@ -519,3 +519,84 @@ body { font-family: var(--ac-font-sans) !important; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Poeky Clips brand */
+.poeky-wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--ac-ink);font-family:var(--ac-font-sans);font-size:21px;font-weight:700;letter-spacing:-.7px;white-space:nowrap}
+.poeky-wordmark-light{color:var(--ac-sub);font-weight:500}
+.poeky-brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#9A83FF 0%,#6746E8 100%);color:#fff;font-size:18px;font-weight:800;box-shadow:0 4px 14px rgba(118,87,246,.28)}
+
+
+/* Poeky Clips review inbox */
+.poeky-review-page{max-width:1180px;margin:0 auto;padding:42px 28px 64px}
+.poeky-review-hero{position:relative;overflow:hidden;padding:34px;border:1px solid var(--ac-line);border-radius:24px;background:radial-gradient(ellipse at 92% 8%,rgba(118,87,246,.18),transparent 40%),var(--ac-card);box-shadow:var(--ac-shadow)}
+.poeky-review-kicker{display:flex;align-items:center;gap:9px;color:var(--ac-accent);font-size:11px;font-weight:700;letter-spacing:1.5px}
+.poeky-live-dot,.poeky-ready-pill i{width:7px;height:7px;border-radius:50%;background:#7cdb9b;display:inline-block;box-shadow:0 0 0 4px rgba(124,219,155,.12)}
+.poeky-review-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
+.poeky-review-heading h1{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-1.5px;margin:0;color:var(--ac-ink)}
+.poeky-review-heading p,.poeky-review-list-head p{margin:10px 0 0;color:var(--ac-sub);font-size:14px;max-width:600px;line-height:1.6}
+.poeky-review-stats{display:flex;gap:0;margin-top:34px;padding-top:22px;border-top:1px solid var(--ac-line)}
+.poeky-review-stats>div{display:flex;flex-direction:column;gap:4px;padding:0 34px;border-left:1px solid var(--ac-line)}
+.poeky-review-stats>div:first-child{padding-left:0;border-left:0}
+.poeky-review-stats strong{font-size:25px;line-height:1.1;color:var(--ac-ink);font-weight:700}
+.poeky-review-stats span{font-size:12px;color:var(--ac-sub)}
+.poeky-review-list{margin-top:38px}
+.poeky-review-list-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:20px}
+.poeky-review-list-head h2{margin:0;color:var(--ac-ink);font-size:19px;letter-spacing:-.4px}
+.poeky-review-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.poeky-review-filters button{border:1px solid transparent;background:transparent;color:var(--ac-sub);padding:8px 12px;border-radius:9px;font:inherit;font-size:12px;cursor:pointer}
+.poeky-review-filters button.is-active{background:var(--ac-card);border-color:var(--ac-line);color:var(--ac-ink);box-shadow:var(--ac-shadow)}
+.poeky-review-filters .poeky-refresh{border-color:var(--ac-line);background:var(--ac-card);width:34px;height:34px;padding:0;display:grid;place-items:center}
+.poeky-review-filters button:disabled{opacity:.5;cursor:wait}
+.poeky-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.poeky-review-card{overflow:hidden;border:1px solid var(--ac-line);border-radius:17px;background:var(--ac-card);box-shadow:var(--ac-shadow);transition:transform .18s ease,border-color .18s ease}
+.poeky-review-card:hover{transform:translateY(-2px);border-color:var(--ac-accent)}
+.poeky-review-card-art{height:142px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 70% 20%,rgba(178,157,255,.48),transparent 28%),linear-gradient(135deg,#242033,#3d2c68 60%,#1d1a2a)}
+.poeky-review-card-art:before,.poeky-review-card-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:210px;height:210px;transform:rotate(-25deg)}
+.poeky-review-card-art:after{width:280px;height:280px}
+.poeky-card-play{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:white;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+.poeky-card-format,.poeky-card-count{position:absolute;z-index:1;bottom:13px;color:rgba(255,255,255,.82);font-size:10px;letter-spacing:1px;font-weight:700}
+.poeky-card-format{left:16px}.poeky-card-count{right:16px;letter-spacing:0;font-size:11px}
+.poeky-review-card-body{padding:17px}
+.poeky-card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ac-muted);font-size:11px}
+.poeky-ready-pill{display:inline-flex;align-items:center;gap:7px;color:var(--ac-sub)}
+.poeky-ready-pill i{width:6px;height:6px;box-shadow:none}
+.poeky-review-card-body h3{margin:13px 0 5px;color:var(--ac-ink);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poeky-review-card-body p{margin:0;color:var(--ac-sub);font-size:12px}
+.poeky-card-actions{display:flex;justify-content:flex-end;margin-top:17px}
+.poeky-review-state,.poeky-review-empty{padding:48px 20px;text-align:center;border:1px dashed var(--ac-line);border-radius:17px;color:var(--ac-sub);display:flex;flex-direction:column;align-items:center;gap:12px}
+.poeky-review-error strong,.poeky-review-empty h3{color:var(--ac-ink);font-size:17px;margin:0}
+.poeky-review-empty p{max-width:430px;margin:0 0 8px;line-height:1.6;font-size:13px}
+.poeky-empty-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(118,87,246,.12);color:var(--ac-accent)}
+.poeky-review-footnote{margin:22px 0 0;color:var(--ac-muted);font-size:11px;line-height:1.6;text-align:center}
+@media(max-width:720px){.poeky-review-page{padding:24px 16px 48px}.poeky-review-hero{padding:23px 20px}.poeky-review-heading{align-items:flex-start;flex-direction:column}.poeky-review-stats{margin-top:25px;gap:0}.poeky-review-stats>div{padding:0 13px}.poeky-review-stats strong{font-size:21px}.poeky-review-stats span{font-size:10px}.poeky-review-list-head{align-items:flex-start;flex-direction:column}.poeky-review-grid{grid-template-columns:1fr}.poeky-review-card-art{height:125px}}
+
+
+.poeky-review-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.poeky-review-clip-group{min-width:0}
+.poeky-review-project-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px 9px}
+.poeky-review-project-label>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.poeky-review-project-label strong{font-size:12px;color:var(--ac-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poeky-review-project-label span{font-size:10px;color:var(--ac-muted)}
+.poeky-review-project-label button,.poeky-reset-approval{border:0;background:transparent;color:var(--ac-accent);font:inherit;font-size:11px;cursor:pointer}
+.poeky-clip-card{overflow:hidden;border:1px solid var(--ac-line);border-radius:16px;background:var(--ac-card);box-shadow:var(--ac-shadow)}
+.poeky-clip-preview{height:210px;background:linear-gradient(140deg,#211e2d,#392a60);display:grid;place-items:center;overflow:hidden}
+.poeky-clip-preview video{display:block;width:100%;height:100%;object-fit:contain;background:#0d0b12}
+.poeky-preview-load{width:100%;height:100%;border:0;background:transparent;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:12px}
+.poeky-preview-load:disabled{opacity:.6;cursor:wait}
+.poeky-clip-body{padding:14px}
+.poeky-clip-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ac-muted);font-size:10px}
+.poeky-approval-pill{display:inline-flex;align-items:center;gap:7px;color:var(--ac-sub)}
+.poeky-approval-pill i{width:6px;height:6px;border-radius:50%;background:#d7aa55}
+.poeky-approval-pill.is-approved i{background:#63c78b}
+.poeky-approval-pill.is-rejected i{background:#e17b83}
+.poeky-clip-body h3{margin:11px 0 5px;color:var(--ac-ink);font-size:15px;line-height:1.35}
+.poeky-clip-body>p{margin:0;color:var(--ac-sub);font-size:11px}
+.poeky-clip-body .poeky-clip-reason{margin-top:8px;line-height:1.5;color:var(--ac-muted)}
+.poeky-clip-error{margin-top:8px!important;color:#e17b83!important}
+.poeky-clip-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.poeky-reset-approval{display:block;margin:10px 0 0 auto}
+.poeky-home-intro{max-width:1200px;margin:0 auto 20px}
+.poeky-home-intro h1{margin:0;color:var(--ac-ink);font-size:clamp(25px,3vw,34px);letter-spacing:-1px}
+.poeky-home-intro p{margin:7px 0 0;color:var(--ac-sub);font-size:13px}
+@media(max-width:720px){.poeky-review-clips{grid-template-columns:1fr}.poeky-clip-preview{height:230px}.poeky-review-project-label{align-items:flex-start}}

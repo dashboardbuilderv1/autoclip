@@ -975,9 +975,9 @@ export default function CreativeImport({ onImported, blocked = false, onBlocked,
             </div>
             <Btn size="sm" disabled={busy} onClick={() => setRemote(undefined)}>{t('移除')}</Btn>
           </div> : <div className={`ac-dropzone${dragging ? ' is-hot' : ''}`} onDragEnter={event => { event.preventDefault(); setDragging(true) }} onDragOver={event => { event.preventDefault(); setDragging(true) }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
-            <p className="ac-dropzone-title">{t('把链接或视频放在这里')}</p>
+            <p className="ac-dropzone-title">{t('Voeg je video toe')}</p>
             <p className="ac-dropzone-hint">{t('batchImport.dropHint')}</p>
-            <label className="studio-field ac-dropzone-field"><span className="studio-sr">{t("视频链接")}</span><textarea placeholder={t("粘贴 B 站或 YouTube 视频链接")} value={url} onChange={event => { setPending(null); clearPreview(); setUrl(event.target.value); if (event.target.value) { setFile(null); setSource('link') } }} onBlur={event => { const value = event.target.value.trim(); if (importUrlKind(value)) void runInspect(value, 'blur') }} disabled={busy}/></label>
+            <label className="studio-field ac-dropzone-field"><span className="studio-sr">{t("视频链接")}</span><textarea placeholder={t("Plak hier je YouTube-link")} value={url} onChange={event => { setPending(null); clearPreview(); setUrl(event.target.value); if (event.target.value) { setFile(null); setSource('link') } }} onBlur={event => { const value = event.target.value.trim(); if (importUrlKind(value)) void runInspect(value, 'blur') }} disabled={busy}/></label>
             {file && <p className="ac-dropzone-file"><span>{file.name}</span><button type="button" className="studio-link" disabled={busy} onClick={() => setFile(null)}>{t('移除')}</button></p>}
             <label className="studio-link ac-dropzone-file-label">{t('batchImport.choose')}<input type="file" multiple aria-label={t("视频文件")} accept="video/mp4,video/webm,video/quicktime,.mkv,.avi,.m4v,.flv,.ts,.mts,.m2ts,.mpg,.mpeg,.wmv" disabled={busy} onChange={event => { const picked = [...(event.target.files || [])]; event.target.value = ''; pickVideos(picked) }}/></label>
           </div>}
@@ -990,7 +990,7 @@ export default function CreativeImport({ onImported, blocked = false, onBlocked,
             if (v === 'replay') { previewTicket.current++; setPreviewLoading(false) }
             setSource(v)
           }} options={[{value:'link',label:t("链接导入")},{value:'file',label:t("文件导入")},{value:'replay',label:<ReplayTabLabel active={source === 'replay'} />}]}/></div>
-          {source === 'link' ? <label className="studio-field"><span className="studio-sr">{t("视频链接")}</span><textarea placeholder={t("粘贴 B 站或 YouTube 视频链接")} value={url} onChange={e=>{ setPending(null); clearPreview(); setUrl(e.target.value) }} onBlur={e => { const value = e.target.value.trim(); if (importUrlKind(value)) void runInspect(value, 'blur') }} onPaste={event => { const text = event.clipboardData.getData('text'); const extracted = parseImportUrl(text); if (extracted && importUrlKind(extracted)) { if (shouldAutoStart(pasteFlag, 'paste')) { event.preventDefault(); arm('paste', { url: extracted }) } else { void runInspect(extracted, 'paste') } } }} disabled={busy}/></label>
+          {source === 'link' ? <label className="studio-field"><span className="studio-sr">{t("视频链接")}</span><textarea placeholder={t("Plak hier je YouTube-link")} value={url} onChange={e=>{ setPending(null); clearPreview(); setUrl(e.target.value) }} onBlur={e => { const value = e.target.value.trim(); if (importUrlKind(value)) void runInspect(value, 'blur') }} onPaste={event => { const text = event.clipboardData.getData('text'); const extracted = parseImportUrl(text); if (extracted && importUrlKind(extracted)) { if (shouldAutoStart(pasteFlag, 'paste')) { event.preventDefault(); arm('paste', { url: extracted }) } else { void runInspect(extracted, 'paste') } } }} disabled={busy}/></label>
             : source === 'file' ? (
               <div className="studio-file">
                 <input type="file" multiple hidden ref={videoInput} aria-label={t('视频文件')}
@@ -1259,7 +1259,7 @@ export default function CreativeImport({ onImported, blocked = false, onBlocked,
                   <span className="studio-sr">{t("视频链接")}</span>
                   <textarea
                     rows={2}
-                    placeholder={t("粘贴 B 站 / YouTube 链接，或拖拽本地视频到这里")}
+                    placeholder={t("Plak hier je YouTube-link of sleep je eigen videobestand hierheen")}
                     value={url}
                     onChange={event => {
                       setPending(null)

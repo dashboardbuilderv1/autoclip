@@ -5,12 +5,14 @@ export interface Clip {
   title?: string
   start_time: string
   end_time: string
+  duration?: number
   final_score: number
   recommend_reason: string
   generated_title?: string
   outline: string
   content: string[]
   chunk_index?: number
+  approval_status?: 'pending' | 'approved' | 'rejected'
 }
 
 export interface Collection {
