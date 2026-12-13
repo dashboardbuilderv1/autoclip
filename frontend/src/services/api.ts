@@ -506,9 +506,13 @@ export const projectApi = {
         outline: metadata.outline || '',
         content: metadata.content || [],
         chunk_index: metadata.chunk_index || 0,
+        approval_status: metadata.approval_status || 'pending',
       }
     })
   },
+
+  setClipApproval: (clipId: string, approvalStatus: 'pending' | 'approved' | 'rejected'): Promise<{ clip_id: string; approval_status: string }> =>
+    api.patch(`/clips/${encodeURIComponent(clipId)}/approval`, { approval_status: approvalStatus }),
 
   downloadClip: (projectId: string, clipId: string): Promise<Blob> =>
     observeDownload({ project_id: projectId, artifact_type: 'clip' }, () =>
